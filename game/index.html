@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Tactics — a coastal turn-based tactics game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>TIDEBOUND TACTICS</h1>
+        <p>Hold the lighthouse shore against the reef horde</p>
+      </div>
+    </div>
+    <div id="phase-banner" class="phase player">PLAYER PHASE · TURN 1</div>
+    <div class="top-actions">
+      <button id="btn-help" type="button">? How to play</button>
+      <button id="btn-sound" type="button">Sound: on</button>
+      <button id="btn-restart" type="button">Restart</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-wrap">
+      <canvas id="board" width="780" height="585" tabindex="0"
+        aria-label="Tactics board. Click a blue unit, then a highlighted tile to move, then an enemy in range to attack."></canvas>
+      <div id="toast" class="hidden"></div>
+      <div id="overlay" class="hidden">
+        <div class="overlay-card">
+          <h2 id="overlay-title">Victory</h2>
+          <p id="overlay-text"></p>
+          <div id="overlay-stats"></div>
+          <button id="btn-again" type="button">Play again</button>
+        </div>
+      </div>
+      <div id="help" class="hidden">
+        <div class="overlay-card help-card">
+          <h2>How to play</h2>
+          <ul>
+            <li><b>Click a blue unit</b> — blue tiles are where it can move, red rings are who it can hit.</li>
+            <li><b>Move, then act:</b> attack, heal, or use its special. Hover an enemy to preview damage and hit chance.</li>
+            <li><b>Terrain matters:</b> kelp and rocks give cover, shallows slow you, deep water blocks all but gulls.</li>
+            <li><b>Combos:</b> Net Fisher roots a brute so the Lantern Keeper can burn it safely; Tide Caller heals and pushes; Shell Guard shields neighbours.</li>
+            <li><b>Kills level you up</b> (★ +2 damage, mend 5 HP) — but when the horde nearly breaks, <b>Wave 2</b> rises: the armoured <b>Reef Tyrant</b> and fresh raiders. Save a Flare Burst for him!</li>
+            <li>Defeat the whole reef horde before your crew falls. Keys: <b>Tab</b> next unit, <b>Space</b> end phase, <b>Esc</b> cancel, <b>W</b> wait.</li>
+          </ul>
+          <button id="btn-help-close" type="button">Back to battle</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <div class="panel" id="objective-panel">
+        <h3>Objective</h3>
+        <p id="objective">Defeat all 6 reef creatures.</p>
+        <div class="force-bars">
+          <span class="force blue">Crew <b id="crew-hp"></b></span>
+          <span class="force red">Horde <b id="horde-hp"></b></span>
+        </div>
+      </div>
+
+      <div class="panel" id="unit-panel">
+        <h3 id="unit-name">Select a unit</h3>
+        <p id="unit-role">Click one of your blue crew on the shore.</p>
+        <div id="unit-stats"></div>
+        <div id="forecast" class="hidden"></div>
+        <div id="unit-actions">
+          <button id="btn-attack" type="button" disabled>Attack</button>
+          <button id="btn-special" type="button" disabled>Special</button>
+          <button id="btn-wait" type="button" disabled>Wait</button>
+        </div>
+      </div>
+
+      <div class="panel" id="order-panel">
+        <h3>Turn order</h3>
+        <ol id="turn-order"></ol>
+      </div>
+
+      <div class="panel" id="log-panel">
+        <h3>Battle log</h3>
+        <ul id="battle-log"></ul>
+      </div>
+
+      <button id="btn-end" type="button">End player phase ▸</button>
+    </aside>
+  </main>
+  <footer>Move: click unit → blue tile · Attack: click red-ringed enemy · Hover previews damage · Tab next unit · Space end phase</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
